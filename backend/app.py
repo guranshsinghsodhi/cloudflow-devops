@@ -21,7 +21,7 @@ def now():
 
 @app.get("/api/health")
 def health():
-    return jsonify(status="ok")
+    return jsonify(status="broken")
 
 
 @app.get("/api/orders")
