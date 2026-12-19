@@ -25,7 +25,7 @@ Python (Flask) · pytest · Docker · GitHub Actions · Terraform · AWS (ECS Fa
 ## Progress
 - [x] Step 1: Flask API with automated tests
 - [x] Step 2: Git + GitHub
-- [ ] Step 3: Docker
+- [x] Step 3: Docker
 - [ ] Step 4: CI with GitHub Actions
 - [ ] Step 5: AWS infrastructure with Terraform
 - [ ] Step 6: Continuous deployment to ECS
