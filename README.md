@@ -1,4 +1,5 @@
 # CloudFlow – Cloud-Native Order Tracking Service
+![CI](https://github.com/guranshsinghsodhi/cloudflow-devops/actions/workflows/ci.yml/badge.svg)
 
 A containerised order tracking REST API, deployed on AWS with a fully automated CI/CD pipeline.
 
@@ -26,7 +27,7 @@ Python (Flask) · pytest · Docker · GitHub Actions · Terraform · AWS (ECS Fa
 - [x] Step 1: Flask API with automated tests
 - [x] Step 2: Git + GitHub
 - [x] Step 3: Docker
-- [ ] Step 4: CI with GitHub Actions
+- [x] Step 4: CI with GitHub Actions
 - [ ] Step 5: AWS infrastructure with Terraform
 - [ ] Step 6: Continuous deployment to ECS
 - [ ] Step 7: Frontend on S3 + CloudFront
