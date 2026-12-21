@@ -1,0 +1,9 @@
+output "ecr_repository_url" {
+  description = "Where Docker images are pushed"
+  value       = aws_ecr_repository.api.repository_url
+}
+
+output "dynamodb_table_name" {
+  description = "Name of the orders table"
+  value       = aws_dynamodb_table.orders.name
+}
