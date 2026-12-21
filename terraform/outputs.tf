@@ -7,3 +7,8 @@ output "dynamodb_table_name" {
   description = "Name of the orders table"
   value       = aws_dynamodb_table.orders.name
 }
+
+output "vpc_id" {
+  description = "ID of the CloudFlow VPC"
+  value       = aws_vpc.main.id
+}
