@@ -9,3 +9,8 @@ variable "project_name" {
   type        = string
   default     = "cloudflow"
 }
+
+variable "image_tag" {
+  description = "Which image tag (commit SHA) from ECR to run"
+  type        = string
+}

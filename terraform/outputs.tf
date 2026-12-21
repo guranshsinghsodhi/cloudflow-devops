@@ -12,3 +12,8 @@ output "vpc_id" {
   description = "ID of the CloudFlow VPC"
   value       = aws_vpc.main.id
 }
+
+output "app_url" {
+  description = "Public URL of the app"
+  value       = "http://${aws_lb.main.dns_name}"
+}
