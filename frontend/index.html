@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudFlow – Order Tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CloudFlow</h1>
+    <p>Cloud-native order tracking on AWS</p>
+    <p id="status" class="status">Checking API…</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Place an order</h2>
+      <form id="order-form">
+        <label for="item">Item</label>
+        <input id="item" type="text" placeholder="e.g. Laptop" required>
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" min="1" value="1" required>
+        <button type="submit">Place order</button>
+      </form>
+      <p id="order-message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Track an order</h2>
+      <form id="track-form">
+        <label for="order-id">Order ID</label>
+        <input id="order-id" type="text" placeholder="Paste an order ID" required>
+        <button type="submit">Track</button>
+      </form>
+      <p id="track-message" class="message"></p>
+    </section>
+
+    <section class="card wide">
+      <div class="row">
+        <h2>All orders</h2>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <p id="served-by" class="hint"></p>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Qty</th><th>Status</th><th>Updated</th><th></th></tr>
+        </thead>
+        <tbody id="orders"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
