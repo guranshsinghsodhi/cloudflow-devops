@@ -73,4 +73,8 @@ resource "aws_ecs_service" "app" {
   }
 
   depends_on = [aws_lb_listener.http]
+  # The pipeline deploys new task definitions; Terraform should not undo them
+  lifecycle {
+    ignore_changes = [task_definition]
+  }
 }

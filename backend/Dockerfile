@@ -11,6 +11,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 # 4. Copy the application code
 COPY app.py .
 
+# Record which commit this image was built from (shown by /api/health)
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
+
 # 5. Run as a normal user, not root (security best practice)
 RUN useradd --create-home appuser
 USER appuser

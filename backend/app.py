@@ -66,8 +66,7 @@ def now():
 
 @app.get("/api/health")
 def health():
-    return jsonify(status="ok")
-
+    return jsonify(status="ok", version=os.environ.get("APP_VERSION", "dev"))
 
 @app.get("/api/orders")
 def list_orders():

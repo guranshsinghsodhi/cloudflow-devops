@@ -17,3 +17,8 @@ output "app_url" {
   description = "Public URL of the app"
   value       = "http://${aws_lb.main.dns_name}"
 }
+
+output "github_actions_role_arn" {
+  description = "Role GitHub Actions assumes via OIDC"
+  value       = aws_iam_role.github_actions.arn
+}
