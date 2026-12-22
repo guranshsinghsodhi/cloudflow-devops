@@ -16,7 +16,7 @@ variable "image_tag" {
 }
 
 variable "github_repo" {
-  description = "GitHub repository allowed to deploy (owner/name)"
+  description = "GitHub repository in the OIDC subject format: owner@owner-id/repo@repo-id"
   type        = string
-  default     = "guranshsinghsodhi/cloudflow-devops"
+  default     = "guranshsinghsodhi@187953767/cloudflow-devops@1502998160"
 }
