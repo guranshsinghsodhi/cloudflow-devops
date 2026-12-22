@@ -36,10 +36,21 @@ jobs:
       - name: Run pytest
         run: python -m pytest -v
 
+  lint-frontend:
+    name: Lint frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Check HTML with HTMLHint
+        run: npx --yes htmlhint@1 frontend
+
   build:
     name: Build and smoke-test Docker image
     runs-on: ubuntu-latest
-    needs: test
+    needs: [test, lint-frontend]
 
     steps:
       - name: Check out code
@@ -82,8 +93,6 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
-
-      
 
       - name: Log in to AWS with OIDC (no stored keys)
         uses: aws-actions/configure-aws-credentials@v4
@@ -137,4 +146,50 @@ jobs:
             sleep 10
           done
           echo "Live app is not serving the new version"
+          exit 1
+
+  deploy-frontend:
+    name: Deploy frontend to S3 + CloudFront
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Log in to AWS with OIDC (no stored keys)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      - name: Upload website files to S3
+        run: |
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          aws s3 sync frontend/ "s3://cloudflow-frontend-$ACCOUNT" --delete
+
+      - name: Refresh the CloudFront cache
+        run: |
+          DIST_ID=$(aws cloudfront list-distributions \
+            --query "DistributionList.Items[?Comment=='CloudFlow frontend + API'].Id | [0]" --output text)
+          aws cloudfront create-invalidation --distribution-id "$DIST_ID" --paths "/*"
+
+      - name: Smoke test the website and the API through CloudFront
+        run: |
+          DOMAIN=$(aws cloudfront list-distributions \
+            --query "DistributionList.Items[?Comment=='CloudFlow frontend + API'].DomainName | [0]" --output text)
+          for i in 1 2 3 4 5 6; do
+            if curl --fail --silent "https://$DOMAIN/" | grep -q "CloudFlow" && \
+               curl --fail --silent "https://$DOMAIN/api/health" | grep -q "${{ github.sha }}"; then
+              echo "Website and API are live at https://$DOMAIN"
+              exit 0
+            fi
+            echo "Not ready yet, retrying in 15 seconds..."
+            sleep 15
+          done
+          echo "Website or API not reachable through CloudFront"
           exit 1

@@ -22,3 +22,8 @@ output "github_actions_role_arn" {
   description = "Role GitHub Actions assumes via OIDC"
   value       = aws_iam_role.github_actions.arn
 }
+
+output "website_url" {
+  description = "Public HTTPS address of the website"
+  value       = "https://${aws_cloudfront_distribution.main.domain_name}"
+}
