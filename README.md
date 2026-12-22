@@ -28,7 +28,7 @@ Python (Flask) · pytest · Docker · GitHub Actions · Terraform · AWS (ECS Fa
 - [x] Step 2: Git + GitHub
 - [x] Step 3: Docker
 - [x] Step 4: CI with GitHub Actions
-- [ ] Step 5: AWS infrastructure with Terraform
-- [ ] Step 6: Continuous deployment to ECS
+- [x] Step 5: AWS infrastructure with Terraform
+- [x] Step 6: Continuous deployment to ECS
 - [ ] Step 7: Frontend on S3 + CloudFront
 - [ ] Step 8: Monitoring
